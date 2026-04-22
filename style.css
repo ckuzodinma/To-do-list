@@ -1,0 +1,373 @@
+/* CSS VARIABLES  */
+:root {
+  --bg:           #111318;      /* page background */
+  --surface:      #1c1f27;      /* card/app surface */
+  --surface-2:    #252830;      /* slightly lighter surface for inputs */
+  --border:       rgba(255,255,255,0.08);
+  --accent:       #ac00f0;      /* purple — primary action color */
+  --accent-dim:   rgba(240,165,0,0.15);
+  --text:         #eef0f6;      /* primary text */
+  --text-muted:   #7a7f8e;      /* secondary / placeholder text */
+  --danger:       #e05c5c;      /* delete button */
+  --danger-dim:   rgba(224,92,92,0.12);
+  --success:      #4caf82;      /* complete indicator */
+  --radius:       14px;
+  --transition:   0.2s ease;
+}
+
+/*  RESET  */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*  BASE PAGE  */
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+
+  /* Vertically and horizontally center the app card */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px 80px;
+}
+
+/* APP CARD  */
+/* The main white-ish card that holds everything */
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+
+  /* Slide in on load */
+  animation: slideUp 0.4s ease both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/*  HEADER  */
+.header {
+  padding: 28px 28px 0;
+}
+
+/* Row with logo and task counter */
+.header-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+/* App logo / title */
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+
+/* Amber dot after the logo */
+.logo .dot {
+  color: var(--accent);
+}
+
+/* "N left" counter in the top-right */
+.task-counter {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/*  INPUT ROW  */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* Text field */
+.task-input {
+  flex: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.task-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Highlight input on focus */
+.task-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+/* Add (+) button */
+.add-btn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #111;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), transform 0.1s ease;
+}
+
+.add-btn:hover  { background: #3374ff; }
+.add-btn:active { transform: scale(0.93); }
+
+/*  FILTER TABS  */
+.filter-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+
+/* Individual tab button */
+.tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  margin-bottom: -1px;  /* sit on top of the border-bottom of .filter-tabs */
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.tab:hover { color: var(--text); }
+
+/* Active tab: amber underline + white text */
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/*  TASK LIST AREA  */
+.task-list-wrapper {
+  min-height: 120px;
+  padding: 8px 0;
+}
+
+/* Remove list bullets */
+.task-list {
+  list-style: none;
+}
+
+/*  EMPTY STATE  */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.empty-icon { font-size: 2rem; }
+
+/*  SINGLE TASK ITEM  */
+li.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+
+  /* Animate in when added */
+  animation: taskIn 0.25s ease both;
+}
+
+@keyframes taskIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Fade out when removed (class added by JS before removal) */
+li.task-item.removing {
+  animation: taskOut 0.2s ease forwards;
+}
+
+@keyframes taskOut {
+  to { opacity: 0; transform: translateX(12px); height: 0; padding: 0; }
+}
+
+li.task-item:last-child { border-bottom: none; }
+li.task-item:hover { background: rgba(255,255,255,0.02); }
+
+/*  CUSTOM CHECKBOX  */
+/* Hide the real checkbox */
+.check-input {
+  display: none;
+}
+
+/* Visual circle that acts as the checkbox */
+.check-label {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+/* Tick icon inside the circle — hidden by default */
+.check-label::after {
+  content: '✓';
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #111;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+/* When checked: fill green, show tick */
+.check-input:checked + .check-label {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.check-input:checked + .check-label::after {
+  opacity: 1;
+}
+
+/*  TASK TEXT */
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--text);
+  word-break: break-word;
+  transition: color var(--transition);
+}
+
+/* Strike through + mute color when completed */
+.task-text.done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/*  DELETE BUTTON  */
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;             /* hidden until row is hovered */
+  transition: opacity var(--transition), color var(--transition), background var(--transition);
+}
+
+/* Show delete button on task hover */
+li.task-item:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  color: var(--danger);
+  background: var(--danger-dim);
+}
+
+/*  FOOTER  */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* "Clear completed" link-style button */
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  transition: color var(--transition);
+}
+
+.clear-btn:hover { color: var(--danger); }
+
+/* "Press Enter to add" hint */
+.hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+kbd {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  padding: 1px 5px;
+}
+
+/*  UTILITY  */
+.hidden { display: none !important; }
+
+/*  RESPONSIVE  */
+@media (max-width: 480px) {
+  body { padding: 20px 10px 60px; }
+  .header { padding: 22px 18px 0; }
+  li.task-item { padding: 13px 18px; }
+  .footer { padding: 12px 18px; }
+
+  /* Always show delete button on mobile (no hover on touch screens) */
+  .delete-btn { opacity: 1; }
+}
+
+/* INPUT SHAKE ANIMATION (empty task attempt)  */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+.task-input.shake {
+  animation: shake 0.35s ease;
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-dim);
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taska — To-Do List</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts: Syne (headings) + Nunito (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!--  HEADER  -->
+    <header class="header">
+      <div class="header-top">
+        <!-- App name -->
+        <h1 class="logo">To-DO-LIST<span class="dot">.</span></h1>
+        <!-- Live count of remaining (incomplete) tasks -->
+        <span class="task-counter" id="taskCounter">0 left</span>
+      </div>
+
+      <!--  INPUT ROW  -->
+      <div class="input-row">
+        <!-- Text input for new task -->
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+        />
+        <!-- Add button (plus icon) -->
+        <button id="addBtn" class="add-btn" aria-label="Add task">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- FILTER TABS: All / Active / Completed  -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="active">Active</button>
+        <button class="tab" data-filter="completed">Completed</button>
+      </div>
+    </header>
+
+    <!-- TASK LIST AREA  -->
+    <main class="task-list-wrapper">
+
+      <!-- Shown when the current filter has no tasks to display -->
+      <div class="empty-state hidden" id="emptyState">
+        <span class="empty-icon">✅</span>
+        <p id="emptyMsg">No tasks yet. Add one above!</p>
+      </div>
+
+      <!-- Tasks are injected here by JavaScript -->
+      <ul class="task-list" id="taskList"></ul>
+
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+      <!-- Clears all completed tasks at once -->
+      <button class="clear-btn" id="clearBtn">Clear completed</button>
+      <span class="hint">Press <kbd>Enter</kbd> to add</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
